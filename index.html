@@ -1,0 +1,98 @@
+---
+layout: default
+title: 우아MBTI - 무료 MBTI 검사·유형백과·궁합
+description: 28문항 무료 MBTI 검사, 16가지 성격유형 상세 백과, 궁합 확인까지 한 곳에서 무료로 즐겨보세요.
+---
+
+<div class="hero">
+  <span style="font-size:2.4rem;display:block;margin-bottom:10px;">🧩</span>
+  <h1>나는 어떤 사람일까?<br><span class="accent">28문항으로 알아보는 MBTI</span></h1>
+  <p>무료 MBTI 검사부터 16가지 유형 상세 백과, 유형별 궁합까지<br>한 곳에서 편하게 확인해보세요.</p>
+  <a class="hero-cta" href="{{ '/test/' | relative_url }}">🧠 무료 MBTI 검사 시작하기</a>
+  <div class="hero-sub-links">
+    <a href="{{ '/types/' | relative_url }}">16가지 유형 둘러보기</a>
+    <a href="{{ '/compatibility/' | relative_url }}">궁합 확인하기</a>
+  </div>
+</div>
+
+<div class="section">
+  <div class="info-panel">
+    <h2>🧩 MBTI, 제대로 알고 보면 더 재밌어요</h2>
+    <p style="color:var(--text-muted);">MBTI(Myers-Briggs Type Indicator)는 사람의 성격 선호 경향을 에너지 방향(E/I), 정보 인식(S/N), 판단 기준(T/F), 생활 양식(J/P) 네 가지 축으로 나누어 16가지 유형으로 설명하는 성격유형 이론입니다. 우아MBTI는 이 네 가지 축을 바탕으로 자체 제작한 28문항 검사와 유형별 상세 콘텐츠를 무료로 제공합니다.</p>
+    <p style="color:var(--text-muted);margin-top:10px;">다만 MBTI는 공인된 임상 심리검사가 아니라 자기이해를 돕는 참고 도구입니다. 재미있게, 그리고 스스로를 이해하는 하나의 힌트로 활용해보세요.</p>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <h2 class="section-title">16가지 성격유형</h2>
+  <p class="section-sub">유형을 클릭하면 성격·강점과 약점·연애 스타일·직업 궁합까지 자세히 볼 수 있어요.</p>
+
+  <div class="group-tabs" id="groupTabs">
+    <button class="group-tab active" data-group="all">전체</button>
+    <button class="group-tab" data-group="분석가형">🧠 분석가형</button>
+    <button class="group-tab" data-group="외교형">🌸 외교형</button>
+    <button class="group-tab" data-group="관리형">📋 관리형</button>
+    <button class="group-tab" data-group="탐험형">⚡ 탐험형</button>
+  </div>
+
+  <div class="type-grid" id="typeGrid">
+    {% for t in site.data.types %}
+    <a class="type-card" data-group="{{ t.group }}" href="{{ '/types/' | append: t.code | downcase | append: '/' | relative_url }}" style="--card-color:{{ t.color }};">
+      <span class="t-emoji">{{ t.emoji }}</span>
+      <div class="t-code">{{ t.code }}</div>
+      <div class="t-nick">{{ t.nickname }}</div>
+    </a>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="info-panel" style="text-align:center;background:linear-gradient(135deg,var(--primary-light),#fff);">
+    <h2>💞 우리 둘은 얼마나 잘 맞을까?</h2>
+    <p style="color:var(--text-muted);margin-bottom:14px;">두 사람의 MBTI 유형을 골라 궁합 지수와 케미 분석을 바로 확인해보세요.</p>
+    <a class="hero-cta" style="background:var(--primary);color:white;" href="{{ '/compatibility/' | relative_url }}">💕 궁합 확인하러 가기</a>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;">
+  <div class="tips-panel">
+    <h3>💡 Tips</h3>
+    <ul>
+      <li>검사는 솔직하고 직관적으로, 평소 자신의 모습을 떠올리며 답하면 더 정확해요.</li>
+      <li>결과가 예상과 다르더라도 괜찮아요. 상황에 따라 성향은 조금씩 다르게 드러날 수 있어요.</li>
+      <li>유형백과에서 나와 반대되는 유형을 읽어보면 서로를 이해하는 데 도움이 돼요.</li>
+    </ul>
+  </div>
+  <div class="faq-section">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>MBTI 검사는 몇 문항이고 얼마나 걸리나요?</summary>
+      <p>총 28문항으로 구성되어 있고, 평균 2~3분이면 끝까지 완료할 수 있어요.</p>
+    </details>
+    <details>
+      <summary>검사 결과는 저장되나요?</summary>
+      <p>결과는 브라우저에만 잠시 저장되며 별도 회원가입 없이 바로 확인할 수 있어요. 서버로 전송되지 않습니다.</p>
+    </details>
+    <details>
+      <summary>이 검사가 공식 MBTI 검사인가요?</summary>
+      <p>아니요. 우아MBTI의 검사는 재미와 자기이해를 돕기 위해 자체 제작한 간이 콘텐츠이며, 공인된 심리검사(Official MBTI®)와는 다릅니다.</p>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.group-tab');
+  var cards = document.querySelectorAll('#typeGrid .type-card');
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      var g = tab.getAttribute('data-group');
+      cards.forEach(function(c){
+        c.style.display = (g === 'all' || c.getAttribute('data-group') === g) ? '' : 'none';
+      });
+    });
+  });
+})();
+</script>

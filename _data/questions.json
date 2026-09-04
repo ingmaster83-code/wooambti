@@ -1,0 +1,33 @@
+[
+  {"axis":"EI","textA":"새로운 사람들과 있을 때 에너지가 솟는다","valueA":"E","textB":"혼자만의 시간에서 에너지를 되찾는다","valueB":"I"},
+  {"axis":"EI","textA":"생각을 말로 하면서 정리하는 편이다","valueA":"E","textB":"말하기 전에 충분히 생각을 정리한다","valueB":"I"},
+  {"axis":"EI","textA":"모임에 가면 먼저 말을 거는 편이다","valueA":"E","textB":"누군가 말을 걸어주길 기다리는 편이다","valueB":"I"},
+  {"axis":"EI","textA":"여러 사람과 넓게 어울리는 것이 즐겁다","valueA":"E","textB":"소수와 깊게 사귀는 것이 편하다","valueB":"I"},
+  {"axis":"EI","textA":"주말엔 사람들과 어울리며 보내고 싶다","valueA":"E","textB":"주말엔 혼자 조용히 쉬고 싶다","valueB":"I"},
+  {"axis":"EI","textA":"낯선 자리에서도 금방 적응하는 편이다","valueA":"E","textB":"낯선 자리에 적응하려면 시간이 필요하다","valueB":"I"},
+  {"axis":"EI","textA":"일하면서 계속 대화하는 게 자연스럽다","valueA":"E","textB":"집중할 땐 조용한 환경이 필요하다","valueB":"I"},
+
+  {"axis":"SN","textA":"구체적인 사실과 경험을 중요하게 여긴다","valueA":"S","textB":"가능성과 아이디어에 더 끌린다","valueB":"N"},
+  {"axis":"SN","textA":"설명서를 순서대로 따라가는 게 편하다","valueA":"S","textB":"일단 큰 그림부터 파악하고 싶다","valueB":"N"},
+  {"axis":"SN","textA":"현재 눈앞의 문제에 집중하는 편이다","valueA":"S","textB":"미래에 어떻게 될지 상상하는 게 좋다","valueB":"N"},
+  {"axis":"SN","textA":"경험에서 배운 것을 신뢰한다","valueA":"S","textB":"새로운 이론이나 관점에 흥미를 느낀다","valueB":"N"},
+  {"axis":"SN","textA":"구체적이고 명확한 지시를 선호한다","valueA":"S","textB":"자유롭게 해석할 여지가 있는 게 좋다","valueB":"N"},
+  {"axis":"SN","textA":"현실적이고 실용적인 이야기가 편하다","valueA":"S","textB":"은유나 상징적인 이야기에 끌린다","valueB":"N"},
+  {"axis":"SN","textA":"있는 그대로의 사실을 보는 편이다","valueA":"S","textB":"숨겨진 의미나 패턴을 찾으려 한다","valueB":"N"},
+
+  {"axis":"TF","textA":"결정할 때 논리와 원칙을 먼저 본다","valueA":"T","textB":"결정할 때 사람들의 감정을 먼저 본다","valueB":"F"},
+  {"axis":"TF","textA":"옳고 그름을 명확히 따지는 편이다","valueA":"T","textB":"상황과 사람의 입장을 먼저 헤아린다","valueB":"F"},
+  {"axis":"TF","textA":"비판을 받아도 이유가 타당하면 수긍한다","valueA":"T","textB":"비판을 들으면 감정이 먼저 흔들린다","valueB":"F"},
+  {"axis":"TF","textA":"효율과 결과가 가장 중요하다","valueA":"T","textB":"관계와 조화가 가장 중요하다","valueB":"F"},
+  {"axis":"TF","textA":"냉정하다는 말을 들어본 적이 있다","valueA":"T","textB":"다정하다는 말을 자주 듣는다","valueB":"F"},
+  {"axis":"TF","textA":"문제의 원인을 논리적으로 분석한다","valueA":"T","textB":"상대의 마음이 어떨지부터 살핀다","valueB":"F"},
+  {"axis":"TF","textA":"피드백은 솔직할수록 좋다고 생각한다","valueA":"T","textB":"피드백은 부드럽게 전달하는 게 좋다고 생각한다","valueB":"F"},
+
+  {"axis":"JP","textA":"미리 계획을 세워야 마음이 편하다","valueA":"J","textB":"상황에 따라 유연하게 움직이는 게 좋다","valueB":"P"},
+  {"axis":"JP","textA":"할 일 목록을 만들고 지키는 편이다","valueA":"J","textB":"일이 닥치면 그때그때 처리한다","valueB":"P"},
+  {"axis":"JP","textA":"마감보다 여유 있게 끝내는 걸 선호한다","valueA":"J","textB":"마감 직전에 몰입해서 끝내는 편이다","valueB":"P"},
+  {"axis":"JP","textA":"정해진 일정대로 움직이는 게 편하다","valueA":"J","textB":"즉흥적인 변화가 오히려 즐겁다","valueB":"P"},
+  {"axis":"JP","textA":"결정을 내리면 빨리 마무리 짓고 싶다","valueA":"J","textB":"결정을 미루고 여러 선택지를 열어두고 싶다","valueB":"P"},
+  {"axis":"JP","textA":"정리정돈된 환경이 편안하다","valueA":"J","textB":"어느 정도 어질러져 있어도 괜찮다","valueB":"P"},
+  {"axis":"JP","textA":"여행 갈 때 일정을 꼼꼼히 짜는 편이다","valueA":"J","textB":"여행 갈 때 즉흥적으로 다니는 걸 즐긴다","valueB":"P"}
+]

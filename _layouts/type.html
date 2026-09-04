@@ -1,0 +1,104 @@
+---
+layout: default
+---
+<div class="type-hero" style="--hero-color:{{ page.color }};--hero-color-2:{{ page.color }};">
+  <span class="t-emoji-big">{{ page.emoji }}</span>
+  <div class="t-code-big">{{ page.code }}</div>
+  <div class="t-nick-big">{{ page.nickname }}</div>
+  <span class="t-group-badge">{{ page.group }} · {{ page.groupKey }}</span>
+  <p>{{ page.summary }}</p>
+</div>
+
+<div class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">홈</a> ›
+  <a href="{{ '/types/' | relative_url }}">유형백과</a> ›
+  <span>{{ page.code }}</span>
+</div>
+
+<div class="page-with-sidebar" style="margin-top:20px;">
+<div>
+
+  <div class="info-panel">
+    <h2>✨ {{ page.code }}는 어떤 사람일까요?</h2>
+    {% for para in page.description %}
+    <p style="margin-top:{% if forloop.first %}0{% else %}12px{% endif %};color:var(--text-muted);">{{ para }}</p>
+    {% endfor %}
+  </div>
+
+  <div class="ad-slot" style="margin:20px 0;text-align:center;">{% include ad.html %}</div>
+
+  <div class="info-panel">
+    <h2>⚖️ 강점과 약점</h2>
+    <div class="trait-cols">
+      <div>
+        <p style="font-weight:700;color:var(--success);margin-bottom:6px;font-size:.88rem;">강점</p>
+        <ul class="trait-list strength">
+          {% for s in page.strengths %}<li>{{ s }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <p style="font-weight:700;color:var(--accent);margin-bottom:6px;font-size:.88rem;">약점</p>
+        <ul class="trait-list weakness">
+          {% for w in page.weaknesses %}<li>{{ w }}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-panel">
+    <h2>💕 연애 스타일</h2>
+    <p style="color:var(--text-muted);">{{ page.loveStyle }}</p>
+  </div>
+
+  <div class="info-panel">
+    <h2>💼 어울리는 직업</h2>
+    <div class="job-tags">
+      {% for j in page.careerFit %}<span class="job-tag">{{ j }}</span>{% endfor %}
+    </div>
+  </div>
+
+  <div class="notice-box" style="margin-top:14px;">
+    🌱 <strong>성장 팁</strong> — {{ page.growthTip }}
+  </div>
+
+  <div class="section" style="padding:32px 0 8px;">
+    <h2 class="section-title" style="font-size:1.15rem;">💞 {{ page.code }}와 다른 유형 궁합 보기</h2>
+    <p class="section-sub">아래에서 유형을 골라 {{ page.code }}와의 궁합을 바로 확인해보세요.</p>
+    <div class="other-types-grid">
+      {% for o in page.others %}
+      {% if page.code < o.code %}{% assign slug = page.code | downcase | append: '-' | append: o.code | downcase %}{% else %}{% assign slug = o.code | downcase | append: '-' | append: page.code | downcase %}{% endif %}
+      <a class="other-type-chip" href="{{ '/compatibility/' | append: slug | append: '/' | relative_url }}">
+        {{ o.emoji }} {{ o.code }}
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="tips-panel">
+    <h3>💡 Tips</h3>
+    <ul>
+      <li>MBTI는 스스로를 이해하는 참고 도구일 뿐, 사람을 하나의 틀에 완전히 가두지는 않아요.</li>
+      <li>같은 유형이라도 자라온 환경에 따라 표현 방식은 크게 다를 수 있어요.</li>
+      <li>강점과 약점은 상황에 따라 뒤바뀔 수 있으니 너무 단정짓지 않는 게 좋아요.</li>
+    </ul>
+  </div>
+
+  <div class="faq-section">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>{{ page.code }} 유형은 흔한 편인가요?</summary>
+      <p>MBTI 16유형의 실제 비율은 조사마다 차이가 있어 정확한 통계를 단정하기 어렵습니다. 희귀하거나 흔하다는 것보다 자신의 성향을 이해하는 데 집중해보세요.</p>
+    </details>
+    <details>
+      <summary>{{ page.code }}는 어떤 유형과 가장 잘 맞나요?</summary>
+      <p>궁합은 두 사람의 성향이 얼마나 비슷하거나 보완되는지에 따라 달라집니다. 위의 궁합 보기에서 관심 있는 유형을 선택해 자세한 분석을 확인해보세요.</p>
+    </details>
+    <details>
+      <summary>이 검사 결과가 정확한 심리검사인가요?</summary>
+      <p>아니요. 본 콘텐츠는 재미와 참고를 위한 자체 제작 간이 검사이며, 공인된 심리검사나 전문 상담을 대체하지 않습니다.</p>
+    </details>
+  </div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>

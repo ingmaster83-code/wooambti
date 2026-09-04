@@ -1,0 +1,84 @@
+---
+layout: default
+title: MBTI 궁합 확인하기
+description: 두 사람의 MBTI 유형을 선택하면 궁합 지수와 공통점·차이점, 연애·우정·직장 케미를 바로 확인할 수 있습니다.
+---
+
+<div class="hero">
+  <h1>우리 둘은<br><span class="accent">얼마나 잘 맞을까요?</span></h1>
+  <p>두 사람의 MBTI 유형을 고르면 궁합 지수와 공통점·차이점을<br>바로 확인할 수 있어요.</p>
+
+  <div class="compat-picker">
+    <div class="compat-select-wrap">
+      <label>나의 유형</label>
+      <select class="compat-select" id="selA">
+        {% for t in site.data.types %}<option value="{{ t.code | downcase }}">{{ t.emoji }} {{ t.code }} · {{ t.nickname }}</option>{% endfor %}
+      </select>
+    </div>
+    <span class="compat-vs">×</span>
+    <div class="compat-select-wrap">
+      <label>상대방 유형</label>
+      <select class="compat-select" id="selB">
+        {% for t in site.data.types %}<option value="{{ t.code | downcase }}" {% if forloop.index0 == 1 %}selected{% endif %}>{{ t.emoji }} {{ t.code }} · {{ t.nickname }}</option>{% endfor %}
+      </select>
+    </div>
+    <button class="compat-go-btn" id="goBtn">💕 궁합 보기</button>
+  </div>
+</div>
+
+<div class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">홈</a> › <span>궁합</span>
+</div>
+
+<div class="section">
+  <h2 class="section-title">🔥 자주 찾는 조합</h2>
+  <p class="section-sub">MBTI 커뮤니티에서 특히 자주 언급되는 인기 궁합 조합들이에요.</p>
+  <div class="combo-links">
+    {% assign popular = "infp-entj,enfp-intj,infj-entp,enfj-intp,isfp-estj,istj-esfp,istp-esfj,estp-isfj" | split: "," %}
+    {% for p in popular %}
+    <a class="combo-link" href="{{ '/compatibility/' | append: p | append: '/' | relative_url }}">{{ p | upcase | replace: '-', ' × ' }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="tips-panel" style="margin-top:28px;">
+    <h3>💡 Tips</h3>
+    <ul>
+      <li>같은 글자가 많을수록 편안하고, 다른 글자가 많을수록 서로 배울 점이 많은 조합이에요.</li>
+      <li>내 유형을 모른다면 <a href="{{ '/test/' | relative_url }}">무료 검사</a>부터 먼저 해보세요.</li>
+      <li>궁합 점수는 참고용 재미 콘텐츠예요. 실제 관계는 대화와 노력이 훨씬 더 중요해요.</li>
+    </ul>
+  </div>
+  <div class="faq-section">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>궁합 점수는 어떻게 계산되나요?</summary>
+      <p>두 유형의 E/I, S/N, T/F, J/P 네 가지 지표 중 몇 개가 같은지를 기준으로 산출되는 참고용 지수입니다.</p>
+    </details>
+    <details>
+      <summary>점수가 낮으면 안 맞는 사이인가요?</summary>
+      <p>그렇지 않아요. 오히려 서로 다른 성향이 부족한 부분을 채워주는 좋은 궁합이 되는 경우도 많습니다.</p>
+    </details>
+    <details>
+      <summary>내 정보나 상대방 정보가 저장되나요?</summary>
+      <p>아니요. 유형 선택 정보는 서버로 전송되거나 저장되지 않으며, 결과 페이지 이동에만 사용됩니다.</p>
+    </details>
+  </div>
+</div>
+
+<script>
+(function(){
+  var preset = new URLSearchParams(window.location.search).get('a');
+  if (preset) {
+    var selA = document.getElementById('selA');
+    for (var i = 0; i < selA.options.length; i++) {
+      if (selA.options[i].value === preset.toLowerCase()) { selA.selectedIndex = i; break; }
+    }
+  }
+})();
+document.getElementById('goBtn').addEventListener('click', function () {
+  var a = document.getElementById('selA').value;
+  var b = document.getElementById('selB').value;
+  var slug = a < b ? (a + '-' + b) : (b + '-' + a);
+  window.location.href = '{{ "/compatibility/" | relative_url }}' + slug + '/';
+});
+</script>

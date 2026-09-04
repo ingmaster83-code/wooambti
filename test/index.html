@@ -1,0 +1,184 @@
+---
+layout: default
+title: 무료 MBTI 검사 (28문항)
+description: 28문항으로 2~3분 만에 끝나는 무료 MBTI 검사. 회원가입 없이 바로 결과를 확인하세요.
+---
+
+<div class="quiz-wrap">
+  <div class="breadcrumb" style="padding-left:0;padding-right:0;">
+    <a href="{{ '/' | relative_url }}">홈</a> › <span>검사하기</span>
+  </div>
+
+  <div id="startPanel" class="quiz-start-panel" style="padding:40px 0;">
+    <span class="big-emoji">🧩</span>
+    <h1 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">무료 MBTI 검사</h1>
+    <p style="color:var(--text-muted);">28개 문항에 솔직하게 답하면<br>나의 성격유형을 바로 확인할 수 있어요. (약 2~3분 소요)</p>
+    <button class="quiz-start-btn" id="startBtn">검사 시작하기 →</button>
+    <div id="prevResultBox" style="display:none;margin-top:18px;">
+      <a href="#" id="prevResultLink" style="font-size:.86rem;color:var(--text-muted);text-decoration:underline;"></a>
+    </div>
+  </div>
+
+  <div id="quizPanel" style="display:none;">
+    <div class="quiz-progress-num" id="progNum">1 / 28</div>
+    <div class="quiz-progress-track"><div class="quiz-progress-bar" id="progBar"></div></div>
+    <div class="quiz-card">
+      <p class="quiz-question" id="qText"></p>
+      <button class="quiz-choice" id="choiceA"></button>
+      <button class="quiz-choice" id="choiceB"></button>
+    </div>
+    <div style="text-align:center;">
+      <button class="quiz-back-btn" id="backBtn">← 이전 문항</button>
+    </div>
+  </div>
+
+  <div id="resultPanel" class="quiz-result-panel" style="display:none;padding:30px 0;">
+    <span style="font-size:3.2rem;" id="resEmoji"></span>
+    <div class="result-code" id="resCode"></div>
+    <div class="result-nick" id="resNick"></div>
+    <p style="color:var(--text-muted);" id="resSummary"></p>
+
+    <div class="result-bars" id="resBars"></div>
+
+    <div class="result-cta">
+      <a class="primary" href="#" id="resTypeLink">✨ 유형 상세보기</a>
+      <a class="secondary" href="#" id="resCompatLink">💕 궁합 확인하기</a>
+      <button class="secondary" id="restartBtn">🔄 다시 검사하기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var TYPES = {{ site.data.types | jsonify }};
+var QUESTIONS_SRC = {{ site.data.questions | jsonify }};
+var BASE = '{{ site.baseurl }}';
+var TYPE_BY_CODE = {};
+TYPES.forEach(function(t){ TYPE_BY_CODE[t.code] = t; });
+
+var questions = [];
+var qIndex = 0;
+var answers = []; // {axis, value}
+var scores = {};
+
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--){
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function startQuiz(){
+  questions = shuffle(QUESTIONS_SRC);
+  qIndex = 0;
+  answers = [];
+  document.getElementById('startPanel').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'none';
+  document.getElementById('quizPanel').style.display = 'block';
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = questions[qIndex];
+  document.getElementById('progNum').textContent = (qIndex + 1) + ' / ' + questions.length;
+  document.getElementById('progBar').style.width = ((qIndex) / questions.length * 100) + '%';
+  document.getElementById('qText').textContent = '다음 중 나에게 더 가까운 것은?';
+  var btnA = document.getElementById('choiceA');
+  var btnB = document.getElementById('choiceB');
+  btnA.textContent = 'A. ' + q.textA;
+  btnB.textContent = 'B. ' + q.textB;
+  btnA.onclick = function(){ answer(q.valueA); };
+  btnB.onclick = function(){ answer(q.valueB); };
+  document.getElementById('backBtn').style.visibility = qIndex === 0 ? 'hidden' : 'visible';
+}
+
+function answer(value){
+  answers[qIndex] = value;
+  if (qIndex < questions.length - 1){
+    qIndex++;
+    renderQuestion();
+  } else {
+    document.getElementById('progBar').style.width = '100%';
+    finishQuiz();
+  }
+}
+
+document.getElementById('backBtn').addEventListener('click', function(){
+  if (qIndex > 0){ qIndex--; renderQuestion(); }
+});
+
+function finishQuiz(){
+  var counts = { E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0 };
+  answers.forEach(function(v){ counts[v]++; });
+  var code = (counts.E >= counts.I ? 'E' : 'I') +
+             (counts.S >= counts.N ? 'S' : 'N') +
+             (counts.T >= counts.F ? 'T' : 'F') +
+             (counts.J >= counts.P ? 'J' : 'P');
+
+  var pct = {
+    EI: [pctOf(counts.E, counts.I), pctOf(counts.I, counts.E)],
+    SN: [pctOf(counts.S, counts.N), pctOf(counts.N, counts.S)],
+    TF: [pctOf(counts.T, counts.F), pctOf(counts.F, counts.T)],
+    JP: [pctOf(counts.J, counts.P), pctOf(counts.P, counts.J)]
+  };
+
+  try {
+    localStorage.setItem('wooambti_result', JSON.stringify({ code: code, ts: Date.now() }));
+  } catch(e){}
+
+  showResult(code, pct);
+}
+
+function pctOf(a, b){
+  var total = a + b;
+  if (total === 0) return 50;
+  return Math.round(a / total * 100);
+}
+
+function showResult(code, pct){
+  var t = TYPE_BY_CODE[code];
+  document.getElementById('quizPanel').style.display = 'none';
+  document.getElementById('resultPanel').style.display = 'block';
+  document.getElementById('resEmoji').textContent = t ? t.emoji : '🧩';
+  document.getElementById('resCode').textContent = code;
+  document.getElementById('resNick').textContent = t ? t.nickname : '';
+  document.getElementById('resSummary').textContent = t ? t.summary : '';
+
+  var bars = [
+    ['E', pct.EI[0], 'I', pct.EI[1]],
+    ['S', pct.SN[0], 'N', pct.SN[1]],
+    ['T', pct.TF[0], 'F', pct.TF[1]],
+    ['J', pct.JP[0], 'P', pct.JP[1]]
+  ];
+  var wrap = document.getElementById('resBars');
+  wrap.innerHTML = '';
+  bars.forEach(function(b){
+    var row = document.createElement('div');
+    row.className = 'result-bar-row';
+    row.innerHTML = '<span class="result-bar-label">' + b[0] + ' ' + b[1] + '%</span>' +
+      '<span class="result-bar-track"><span class="result-bar-fill" style="width:' + b[1] + '%"></span></span>' +
+      '<span class="result-bar-label-r">' + b[3] + '% ' + b[2] + '</span>';
+    wrap.appendChild(row);
+  });
+
+  var typeSlug = code.toLowerCase();
+  document.getElementById('resTypeLink').href = BASE + '/types/' + typeSlug + '/';
+  document.getElementById('resCompatLink').href = BASE + '/compatibility/?a=' + typeSlug;
+}
+
+document.getElementById('startBtn').addEventListener('click', startQuiz);
+document.getElementById('restartBtn').addEventListener('click', startQuiz);
+
+// 지난 결과 표시
+try {
+  var saved = JSON.parse(localStorage.getItem('wooambti_result') || 'null');
+  if (saved && saved.code && TYPE_BY_CODE[saved.code]) {
+    var box = document.getElementById('prevResultBox');
+    var link = document.getElementById('prevResultLink');
+    link.textContent = '지난 검사 결과 (' + saved.code + ') 다시 보기 →';
+    link.href = BASE + '/types/' + saved.code.toLowerCase() + '/';
+    box.style.display = 'block';
+  }
+} catch(e){}
+</script>

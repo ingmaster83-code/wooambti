@@ -1,0 +1,63 @@
+---
+layout: default
+title: MBTI 16가지 성격유형 백과
+description: MBTI 16가지 성격유형(INTJ, INFP, ENTJ, ENFP 등)의 특징과 강점·약점, 연애 스타일, 어울리는 직업을 한눈에 확인하세요.
+---
+
+<div class="hero">
+  <h1>MBTI 16가지<br><span class="accent">성격유형 백과</span></h1>
+  <p>분석가형·외교형·관리형·탐험형, 4가지 기질 그룹으로 나눈<br>16가지 성격유형을 자세히 살펴보세요.</p>
+</div>
+
+<div class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">홈</a> › <span>유형백과</span>
+</div>
+
+<div class="section">
+  {% assign groups = "분석가형,외교형,관리형,탐험형" | split: "," %}
+  {% assign groupIcons = "🧠,🌸,📋,⚡" | split: "," %}
+  {% assign groupDescs = "논리와 이론을 중시하며 전략적으로 사고하는 유형들 (NT),사람과 가치를 중시하며 공감으로 관계를 이끄는 유형들 (NF),책임과 원칙을 중시하며 체계적으로 움직이는 유형들 (SJ),현재와 행동을 중시하며 자유롭게 도전하는 유형들 (SP)" | split: "," %}
+
+  {% for g in groups %}
+  {% assign idx = forloop.index0 %}
+  <div style="margin-bottom:40px;">
+    <h2 class="section-title" style="margin-bottom:2px;">{{ groupIcons[idx] }} {{ g }}</h2>
+    <p class="section-sub">{{ groupDescs[idx] }}</p>
+    <div class="type-grid">
+      {% for t in site.data.types %}
+        {% if t.group == g %}
+        <a class="type-card" href="{{ '/types/' | append: t.code | downcase | append: '/' | relative_url }}" style="--card-color:{{ t.color }};">
+          <span class="t-emoji">{{ t.emoji }}</span>
+          <div class="t-code">{{ t.code }}</div>
+          <div class="t-nick">{{ t.nickname }}</div>
+        </a>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="tips-panel">
+    <h3>💡 Tips</h3>
+    <ul>
+      <li>4글자 코드는 각각 E/I(에너지 방향), S/N(정보 인식), T/F(판단 기준), J/P(생활 양식)를 의미해요.</li>
+      <li>내 유형을 모른다면 <a href="{{ '/test/' | relative_url }}">무료 검사</a>로 2~3분 만에 확인할 수 있어요.</li>
+      <li>유형 설명은 절대적인 기준이 아니라, 자신을 돌아보는 참고 자료로 활용해보세요.</li>
+    </ul>
+  </div>
+  <div class="faq-section">
+    <h2>자주 묻는 질문</h2>
+    <details>
+      <summary>4가지 기질 그룹은 어떤 기준으로 나뉘나요?</summary>
+      <p>N(직관)-S(감각)와 T(사고)-F(감정)의 조합을 기준으로 분석가형(NT)·외교형(NF)·관리형(SJ)·탐험형(SP) 네 그룹으로 나눕니다.</p>
+    </details>
+    <details>
+      <summary>내 유형이 헷갈릴 땐 어떻게 하나요?</summary>
+      <p>두 유형의 설명 페이지를 모두 읽어보고 더 공감되는 쪽을 참고하거나, 무료 검사를 다시 응시해 경향을 확인해보세요.</p>
+    </details>
+    <details>
+      <summary>파일이나 개인정보가 서버에 저장되나요?</summary>
+      <p>아니요. 모든 검사와 콘텐츠 열람은 브라우저 안에서만 이루어지며 별도 개인정보를 수집하지 않습니다.</p>
+    </details>
+  </div>
+</div>

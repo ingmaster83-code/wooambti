@@ -1,0 +1,79 @@
+---
+layout: default
+---
+<div class="type-hero compat-hero" style="--hero-color:{{ page.t1.color }};--hero-color-2:{{ page.t2.color }};">
+  <div class="compat-pair-emojis">{{ page.t1.emoji }} × {{ page.t2.emoji }}</div>
+  <div class="compat-pair-codes">{{ page.t1.code }} · {{ page.t2.code }} 궁합</div>
+  <div class="compat-pair-nicks">{{ page.t1.nickname }} × {{ page.t2.nickname }}</div>
+
+  <div class="compat-score-circle">
+    <div class="compat-score-num">{{ page.score }}<span class="compat-score-unit">점</span></div>
+  </div>
+  <div class="compat-score-label">{{ page.scoreLabel }}</div>
+  <p class="compat-score-blurb">{{ page.scoreBlurb }}</p>
+</div>
+
+<div class="breadcrumb">
+  <a href="{{ '/' | relative_url }}">홈</a> ›
+  <a href="{{ '/compatibility/' | relative_url }}">궁합</a> ›
+  <span>{{ page.t1.code }}-{{ page.t2.code }}</span>
+</div>
+
+<div class="page-with-sidebar" style="margin-top:20px;">
+<div>
+
+  {% if page.sharedTraits.size > 0 %}
+  <div class="info-panel">
+    <h2>🤝 이런 점이 닮았어요 ({{ page.sharedTraits.size }}/4)</h2>
+    {% for s in page.sharedTraits %}
+    <div class="compat-trait-row">
+      <span class="compat-badge">{{ s.letter }}</span>
+      <span>둘 다 <strong>{{ s.text }}</strong> 편이에요.</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="ad-slot" style="margin:20px 0;text-align:center;">{% include ad.html %}</div>
+
+  {% if page.diffTraits.size > 0 %}
+  <div class="info-panel">
+    <h2>🔀 이런 점이 서로 달라요ㅤ({{ page.diffTraits.size }}/4)</h2>
+    {% for d in page.diffTraits %}
+    <div class="compat-diff-row">
+      <span class="compat-badge">{{ d.l1 }}</span>
+      <span>{{ page.t1.code }}는 <strong>{{ d.t1text }}</strong> 편,</span>
+      <span class="compat-vs-mini">↔</span>
+      <span>{{ page.t2.code }}는 <strong>{{ d.t2text }}</strong> 편.</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="info-panel">
+    <h2>🪞 완전히 닮은꼴 조합</h2>
+    <p style="color:var(--text-muted);">같은 유형끼리는 서로를 가장 빠르게 이해할 수 있어요. 취향과 삶의 리듬이 비슷해서 편안하지만, 서로의 약점까지 닮아있을 수 있으니 그 부분은 의식적으로 보완해보세요.</p>
+  </div>
+  {% endif %}
+
+  <div class="info-panel">
+    <h2>💬 관계별로 보면</h2>
+    <p style="color:var(--text-muted);margin-bottom:10px;"><strong>연애 —</strong> {{ page.t1.nickname }}({{ page.t1.code }})는 {{ page.t1.loveStyle }}</p>
+    <p style="color:var(--text-muted);"><strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</strong> {{ page.t2.nickname }}({{ page.t2.code }})는 {{ page.t2.loveStyle }}</p>
+  </div>
+
+  <div class="notice-box" style="margin-top:14px;">
+    💡 궁합 점수는 두 유형의 4가지 선호 지표(E/I, S/N, T/F, J/P)가 얼마나 겹치는지를 바탕으로 한 참고용 재미 콘텐츠입니다. 실제 관계는 성격유형 외에도 수많은 요인에 좌우돼요.
+  </div>
+
+  <div class="section" style="padding:32px 0 8px;">
+    <h2 class="section-title" style="font-size:1.15rem;">🔎 두 유형 각각 더 알아보기</h2>
+    <div class="combo-links">
+      <a class="combo-link" href="{{ '/types/' | append: page.t1.code | downcase | append: '/' | relative_url }}">{{ page.t1.emoji }} {{ page.t1.code }} 상세보기</a>
+      <a class="combo-link" href="{{ '/types/' | append: page.t2.code | downcase | append: '/' | relative_url }}">{{ page.t2.emoji }} {{ page.t2.code }} 상세보기</a>
+      <a class="combo-link" href="{{ '/compatibility/' | relative_url }}">🔄 다른 조합 궁합 보기</a>
+    </div>
+  </div>
+
+</div>
+<aside class="tool-sidebar"></aside>
+</div>

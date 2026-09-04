@@ -1,0 +1,29 @@
+title: 우아MBTI - MBTI 검사·유형백과·궁합
+description: >-
+  28문항 무료 MBTI 검사부터 16가지 성격유형 상세 백과, 유형별 궁합 확인까지
+  한 번에 살펴보세요.
+url: "https://wooambti.wooahouse.com"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+author: WooaHouse
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - scripts/
+  - "*.py"
+  - "*.log"
+  - "*.txt"
+  - README.md
+  - .gitignore
+  - vendor/
